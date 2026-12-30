@@ -14,7 +14,9 @@ def test_docstring_mentions_fictitious() -> None:
 def test_get_offline_series_default_shape_and_isolation() -> None:
     first = get_offline_series("BNP")
     assert len(first) == 3
-    assert {"date", "open", "high", "low", "close", "volume"} <= set(first[0].keys())
+    assert {"ticker", "date", "open", "high", "low", "close", "volume"} <= set(
+        first[0].keys()
+    )
     assert isinstance(first[0]["volume"], int)
 
     first[0]["close"] = -1.0
