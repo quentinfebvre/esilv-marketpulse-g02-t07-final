@@ -1,22 +1,26 @@
-# MarketPulse – projet final (équipe g02-t07)
+# MarketPulse (`esilv-marketpulse-g02-t07-final`)
 
-Application Python qui compare **BNP Paribas** (`BNP.PA`) et **Société Générale** (`GLE.PA`) à leur indice de référence, le **CAC 40** (`^FCHI`), sur un an, avec un dashboard Dash.
+Tableau de bord financier interactif permettant d'analyser et de comparer l'évolution d'actifs boursiers (**CAC40**, **BNP**, **GLE**) en mode **en ligne** (Yahoo Finance) ou **hors ligne** (jeux de données déterministes fictifs).
 
-- Cahier des charges initial : [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md)
-- Source des données : Yahoo Finance (`yfinance`)
-
-## Équipe
+## Équipe & Répartition
 
 | Membre | Rôle |
 |---|---|
-| Quentin Febvre | dashboard (`src/app/`) |
-| Marine Lalauze | données (`src/data/`) |
-| Andrea Fortunato | analytics et tests (`src/analytics/`, `tests/`) |
+| Quentin Febvre | Dashboard interactif (`src/app/`) |
+| Marine Lalauze | Données & fixtures hors ligne (`src/data/`), release `v1.0.0` |
+| Andrea Fortunato | Analytics, CI & tests (`src/analytics/`, `tests/`, `.github/`) |
 
-## Installation
+## Architecture du projet
 
-```bash
-python -m pip install -r requirements.txt
-```
-
-Les commandes de lancement et de test seront complétées au fil du projet.
+```text
+├── src/
+│   ├── data/
+│   │   ├── yahoo_provider.py      # Récupération des séries OHLCV via yfinance
+│   │   └── offline_fixtures.py    # Séries OHLCV déterministes et fictives (CAC40, BNP, GLE)
+│   ├── analytics/
+│   │   └── comparison.py          # Alignement temporel, normalisation base 100 et métriques comparatives
+│   └── app/
+│       └── dashboard.py           # Application web interactive Dash / Plotly
+├── tests/                         # Tests unitaires et d'intégration (pytest)
+├── pyproject.toml                 # Configuration Ruff & Pytest
+└── requirements.txt               # Dépendances Python
