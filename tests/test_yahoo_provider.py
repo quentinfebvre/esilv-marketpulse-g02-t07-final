@@ -45,7 +45,9 @@ def test_fetch_yahoo_series_empty_raises(monkeypatch: pytest.MonkeyPatch) -> Non
         def __init__(self, symbol: str) -> None:
             self.symbol = symbol
 
-        def history(self, period: str, interval: str, auto_adjust: bool) -> pd.DataFrame:
+        def history(
+            self, period: str, interval: str, auto_adjust: bool
+        ) -> pd.DataFrame:
             return pd.DataFrame()
 
     monkeypatch.setattr(yahoo_provider.yf, "Ticker", FakeTicker)

@@ -34,16 +34,22 @@ def resolve_yahoo_symbol(ticker: str) -> tuple[str, str]:
 def normalize_history(df: pd.DataFrame, internal_ticker: str) -> list[dict[str, Any]]:
     """Convert a Yahoo Finance OHLCV DataFrame into normalized observation dicts."""
     if df is None or df.empty:
-        raise ValueError(f"Aucune donnée renvoyée par Yahoo Finance pour {internal_ticker}.")
+        raise ValueError(
+            f"Aucune donnée renvoyée par Yahoo Finance pour {internal_ticker}."
+        )
 
     required_cols = ["Open", "High", "Low", "Close", "Volume"]
     missing = [col for col in required_cols if col not in df.columns]
     if missing:
-        raise ValueError(f"Colonnes manquantes dans les données Yahoo Finance : {missing}")
+        raise ValueError(
+            f"Colonnes manquantes dans les données Yahoo Finance : {missing}"
+        )
 
     cleaned = df[required_cols].dropna(subset=["Close"]).sort_index()
     if cleaned.empty:
-        raise ValueError(f"Aucune observation valide (Close non nul) pour {internal_ticker}.")
+        raise ValueError(
+            f"Aucune observation valide (Close non nul) pour {internal_ticker}."
+        )
 
     observations: list[dict[str, Any]] = []
     for idx, row in cleaned.iterrows():
@@ -89,6 +95,8 @@ def fetch_all_series(
 ) -> dict[str, list[dict[str, Any]]]:
     """Fetch and normalize all three project series (CAC40, BNP, GLE)."""
     return {
-        internal_ticker: fetch_yahoo_series(internal_ticker, period=period, interval=interval)
+        internal_ticker: fetch_yahoo_series(
+            internal_ticker, period=period, interval=interval
+        )
         for internal_ticker in TICKER_MAP
     }
