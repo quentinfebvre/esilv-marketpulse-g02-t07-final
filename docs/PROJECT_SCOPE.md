@@ -8,9 +8,9 @@
 |---|---|
 | Équipe | g02-t07 |
 | Référent | Quentin Febvre |
-| Dépôt GitHub | https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final (nom provisoire, en attente de confirmation de la convention) |
+| Dépôt GitHub | https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final (public ; nom provisoire, en attente de confirmation de la convention) |
 | Membres | Quentin Febvre (`quentinfebvre`), Marine Lalauze (`Marinellz`), Andrea Fortunato (`andreafrt`) |
-| Instructeur | Philip Tchatchoua (`learn-moore`), invité sur le dépôt le 28/12/2026 |
+| Instructeur | Philip Tchatchoua – dépôt public, lien renseigné dans le fichier de suivi partagé en cours |
 | Date de rédaction | 28/12/2026 |
 | Validation de l'univers par l'instructeur | **En attente** – demande envoyée par mail le 28/12/2026 |
 
