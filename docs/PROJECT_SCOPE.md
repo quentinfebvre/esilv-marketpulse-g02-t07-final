@@ -1,6 +1,6 @@
 # MarketPulse – Cahier des charges initial (PROJECT_SCOPE)
 
-> Document rédigé avant le développement (jalon M0). Il est relié depuis le README.
+> Document rédigé avant le développement (jalon M0), relié depuis le README.
 > Mis à jour à la release (Issue #11) : numéros réels des Issues et PR, commandes définitives.
 
 ## 1. Équipe et validation
@@ -11,9 +11,9 @@
 | Référent | Quentin Febvre |
 | Dépôt GitHub | https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final (public ; nom provisoire, en attente de confirmation de la convention) |
 | Membres | Quentin Febvre (`quentinfebvre`), Marine Lalauze (`Marinellz`), Andrea Fortunato (`andreafrt`) |
-| Instructeur | Philip Tchatchoua – dépôt public, lien renseigné dans le fichier de suivi partagé en cours |
-| Date de rédaction | 28/12/2026 |
-| Validation de l'univers par l'instructeur | **En attente** – demande envoyée par mail le 28/12/2026 |
+| Instructeur | Steve Elanga – dépôt public, lien renseigné dans le fichier de suivi partagé en cours |
+| Date de rédaction | 28/12/2026 (mise à jour à la release : 31/12/2026) |
+| Validation de l'univers par l'instructeur | Demande de validation envoyée par mail le 28/12/2026 ; en attente de retour de l'instructeur. |
 
 ### Rôles
 
@@ -23,7 +23,7 @@
 | Marine Lalauze | Couche de données (`src/data/`, fixtures) | Analytics |
 | Andrea Fortunato | Analytics et tests (`src/analytics/`, `tests/`) | Dashboard |
 
-La CI, le README final et la vérification sur clone propre seront répartis à la fin (voir backlog).
+La répartition réelle de chaque Issue (développement et relecture) figure dans le backlog, section 8.
 
 ## 2. Question financière et public visé
 
@@ -100,28 +100,28 @@ Principe : acquérir une fois, normaliser une fois, calculer une fois, afficher 
 
 ## 8. Backlog
 
-Chaque Issue précise l'objectif, les critères d'acceptation, le développeur et le relecteur. Liens à compléter après création.
+Chaque Issue précise l'objectif, les critères d'acceptation, le développeur et le relecteur. Chaque PR est liée à son Issue (`Closes #…`) et a été relue par un autre membre avant le merge.
 
-| # | Issue | Développeur | Relecteur |
-|---|---|---|---|
-| 1 | Initialiser le dépôt : structure, README, `requirements.txt`, `.gitignore` | [à attribuer] | [à attribuer] |
-| 2 | Acquérir et normaliser les trois séries Yahoo Finance sur 1 an | Marine Lalauze | Quentin Febvre |
-| 3 | Créer les fixtures hors ligne pour les tests | Marine Lalauze | Andrea Fortunato |
-| 4 | Aligner les trois séries et calculer base 100, rendements et performances relatives | Andrea Fortunato | Marine Lalauze |
-| 5 | Tests pytest : 3 séries, dates non alignées, dates manquantes, base 100, rendements | Andrea Fortunato | Quentin Febvre |
-| 6 | Dashboard Dash : 3 courbes, KPI, sélection de période, messages d'erreur | Quentin Febvre | Andrea Fortunato |
-| 7 | CI GitHub Actions : `ruff check`, `ruff format --check`, `pytest -q` | [à attribuer] | [à attribuer] |
-| 8 | Release : README final, vérification sur clone propre, tag `v1.0.0` | [à attribuer] | [à attribuer] |
+| Issue | Sujet | PR | Développement | Relecture |
+|---|---|---|---|---|
+| [#1](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/issues/1) | Initialisation : structure, README, `requirements.txt`, PROJECT_SCOPE | [#2](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/2), [#5](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/5) | Quentin Febvre | Marine Lalauze |
+| [#3](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/issues/3) | Acquisition et normalisation Yahoo Finance des trois séries | [#4](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/4) | Marine Lalauze | Quentin Febvre |
+| [#6](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/issues/6) | Fixtures hors ligne fictives (nominal, dates non alignées, série vide ou courte) | [#15](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/15) | Marine Lalauze | Andrea Fortunato |
+| [#7](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/issues/7) | Analytics : alignement, base 100, rendements, performances relatives | [#12](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/12) | Andrea Fortunato | Marine Lalauze |
+| [#8](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/issues/8) | Tests pytest de l'analytics | [#13](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/13) | Andrea Fortunato | Quentin Febvre |
+| [#9](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/issues/9) | Dashboard Dash : trois courbes, KPI, sélection de période, messages d'erreur | [#16](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/16) | Quentin Febvre | Andrea Fortunato |
+| [#10](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/issues/10) | CI GitHub Actions : Ruff et pytest | [#14](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/14) | Andrea Fortunato | Marine Lalauze |
+| [#11](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/issues/11) | Release : README final, clone propre, tag `v1.0.0` | [#17](https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final/pull/17) | Marine Lalauze | Quentin Febvre |
 
-## 9. Lancement et tests (prévus)
+## 9. Lancement et tests
+
+Les commandes définitives sont détaillées dans le [README](../README.md) :
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pytest -q
-python src/app/dashboard.py
+python -m src.app.dashboard
 ```
-
-Les commandes définitives seront documentées dans le README.
 
 ## 10. Risques, dépendances et exclusions
 
