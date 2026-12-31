@@ -1,6 +1,7 @@
 # MarketPulse – Cahier des charges initial (PROJECT_SCOPE)
 
 > Document rédigé avant le développement (jalon M0). Il est relié depuis le README.
+> Mis à jour à la release (Issue #11) : numéros réels des Issues et PR, commandes définitives.
 
 ## 1. Équipe et validation
 
