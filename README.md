@@ -11,7 +11,7 @@ Application Python qui compare **BNP Paribas** (`BNP.PA`) et **Société Génér
 
 | Membre | GitHub | Contributions principales |
 |---|---|---|
-| Quentin Febvre (référent) | `quentinfebvre` | initialisation du dépôt (#1), dashboard Dash (#9) |
+| Quentin Febvre (référent) | `quentinfebvre` | initialisation du dépôt (#1), dashboard Dash (#9), version v1.0.1 (#18) |
 | Marine Lalauze | `Marinellz` | acquisition Yahoo Finance (#3), fixtures hors ligne (#6), release (#11) |
 | Andrea Fortunato | `andreafrt` | analytics (#7), tests (#8), intégration continue (#10) |
 
@@ -37,6 +37,8 @@ python -m pip install -r requirements.txt
 
 Le dossier `.venv` est ignoré par Git.
 
+Les versions des dépendances sont figées dans requirements.txt (depuis la v1.0.1) : l'installation est identique sur toutes les machines et dans la CI.
+
 ## Lancer le dashboard
 
 ```bash
@@ -60,7 +62,7 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-Les tests utilisent uniquement des données fictives et déterministes (aucun appel réseau). Ils couvrent l'acquisition (avec un faux fournisseur), les fixtures, l'alignement des dates, la base 100, les rendements, les performances relatives et le dashboard.
+Les tests utilisent uniquement des données fictives et déterministes (aucun appel réseau). Ils couvrent l'acquisition (avec un faux fournisseur), les fixtures, l'alignement des dates, la base 100, les rendements, les performances relatives et le dashboard.  Des tests d'intégration vérifient aussi l'enchaînement complet fixtures → analytics → dashboard.
 
 La CI GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) exécute ces mêmes contrôles à chaque Pull Request vers `main` et à chaque push sur `main`.
 
