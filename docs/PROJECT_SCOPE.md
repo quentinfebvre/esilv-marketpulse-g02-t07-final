@@ -1,6 +1,7 @@
 # MarketPulse – Cahier des charges initial (PROJECT_SCOPE)
 
-> Document rédigé avant le développement (jalon M0). Il est relié depuis le README.
+> Document rédigé avant le développement (jalon M0), relié depuis le README.
+> Mis à jour à la release (Issue #11) : numéros réels des Issues et PR, statut de validation et commandes définitives.
 
 ## 1. Équipe et validation
 
@@ -11,8 +12,8 @@
 | Dépôt GitHub | https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final (public ; nom provisoire, en attente de confirmation de la convention) |
 | Membres | Quentin Febvre (`quentinfebvre`), Marine Lalauze (`Marinellz`), Andrea Fortunato (`andreafrt`) |
 | Instructeur | Philip Tchatchoua – dépôt public, lien renseigné dans le fichier de suivi partagé en cours |
-| Date de rédaction | 28/12/2026 |
-| Validation de l'univers par l'instructeur | **En attente** – demande envoyée par mail le 28/12/2026 |
+| Date de rédaction | 28/12/2026 (mise à jour à la release : 31/12/2026) |
+| Validation de l'univers par l'instructeur | **En attente** – demande envoyée par mail le 28/12/2026, sans réponse à la date de remise |
 
 ### Rôles
 
@@ -22,7 +23,7 @@
 | Marine Lalauze | Couche de données (`src/data/`, fixtures) | Analytics |
 | Andrea Fortunato | Analytics et tests (`src/analytics/`, `tests/`) | Dashboard |
 
-La CI, le README final et la vérification sur clone propre seront répartis à la fin (voir backlog).
+La répartition réelle de chaque Issue (développement et relecture) figure dans le backlog, section 8.
 
 ## 2. Question financière et public visé
 
@@ -93,43 +94,3 @@ src/app/         dashboard Dash
 tests/           tests pytest sur fixtures hors ligne
 scripts/         scripts de lancement
 .github/workflows/  CI GitHub Actions (Ruff + pytest)
-```
-
-Principe : acquérir une fois, normaliser une fois, calculer une fois, afficher plusieurs fois.
-
-## 8. Backlog
-
-Chaque Issue précise l'objectif, les critères d'acceptation, le développeur et le relecteur. Liens à compléter après création.
-
-| # | Issue | Développeur | Relecteur |
-|---|---|---|---|
-| 1 | Initialiser le dépôt : structure, README, `requirements.txt`, `.gitignore` | [à attribuer] | [à attribuer] |
-| 2 | Acquérir et normaliser les trois séries Yahoo Finance sur 1 an | Marine Lalauze | Quentin Febvre |
-| 3 | Créer les fixtures hors ligne pour les tests | Marine Lalauze | Andrea Fortunato |
-| 4 | Aligner les trois séries et calculer base 100, rendements et performances relatives | Andrea Fortunato | Marine Lalauze |
-| 5 | Tests pytest : 3 séries, dates non alignées, dates manquantes, base 100, rendements | Andrea Fortunato | Quentin Febvre |
-| 6 | Dashboard Dash : 3 courbes, KPI, sélection de période, messages d'erreur | Quentin Febvre | Andrea Fortunato |
-| 7 | CI GitHub Actions : `ruff check`, `ruff format --check`, `pytest -q` | [à attribuer] | [à attribuer] |
-| 8 | Release : README final, vérification sur clone propre, tag `v1.0.0` | [à attribuer] | [à attribuer] |
-
-## 9. Lancement et tests (prévus)
-
-```bash
-python -m pip install -r requirements.txt
-python -m pytest -q
-python src/app/dashboard.py
-```
-
-Les commandes définitives seront documentées dans le README.
-
-## 10. Risques, dépendances et exclusions
-
-**Risques et dépendances :**
-- Yahoo Finance est un service externe non garanti : indisponibilité ou changement de format possibles ; atténuation par les messages d'erreur et les fixtures ;
-- les cours non ajustés ignorent les dividendes (voir section 4) ;
-- la composition du CAC 40 peut évoluer ; elle sera revérifiée à la remise.
-
-**Exclusions explicites :**
-- pas de données Bloomberg LIVE ;
-- pas de déploiement en ligne ni de conteneurisation ;
-- pas de conseil en investissement : l'application décrit des performances passées.
