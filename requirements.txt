@@ -1,6 +1,9 @@
-yfinance
-dash
-plotly
-pytest
-ruff
-pandas
+# Versions figées (testées en CI avec Python 3.12) – v1.0.1
+dash==4.5.2
+pandas==3.1.2
+plotly==7.3.0
+yfinance==1.9.0
+
+# Outils de développement (tests et qualité)
+pytest==9.2.0
+ruff==0.17.8
