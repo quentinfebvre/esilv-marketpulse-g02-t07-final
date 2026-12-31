@@ -1,7 +1,7 @@
 # MarketPulse – Cahier des charges initial (PROJECT_SCOPE)
 
 > Document rédigé avant le développement (jalon M0), relié depuis le README.
-> Mis à jour à la release (Issue #11) : numéros réels des Issues et PR, statut de validation et commandes définitives.
+> Mis à jour à la release v1.0.0 (Issue #11), puis en v1.0.1 (Issues #18 et #20) : numéros réels des Issues et PR, statut de validation et commandes définitives.
 
 ## 1. Équipe et validation
 
@@ -11,9 +11,9 @@
 | Référent | Quentin Febvre |
 | Dépôt GitHub | https://github.com/quentinfebvre/esilv-marketpulse-g02-t07-final (public ; nom provisoire, en attente de confirmation de la convention) |
 | Membres | Quentin Febvre (`quentinfebvre`), Marine Lalauze (`Marinellz`), Andrea Fortunato (`andreafrt`) |
-| Instructeur | Philip Tchatchoua – dépôt public, lien renseigné dans le fichier de suivi partagé en cours |
-| Date de rédaction | 28/12/2026 (mise à jour à la release : 31/12/2026) |
-| Validation de l'univers par l'instructeur | **En attente** – demande envoyée par mail le 28/12/2026, sans réponse à la date de remise |
+| Instructeur | Steve Elanga – dépôt public, lien renseigné dans le fichier de suivi partagé en cours |
+| Date de rédaction | 28/12/2026 (mises à jour : release v1.0.0 et v1.0.1, 31/12/2026) |
+| Validation de l'univers par l'instructeur | **En attente** – demande envoyée par mail le 28/12/2026 ; en attente de retour de l'instructeur |
 
 ### Rôles
 
@@ -88,9 +88,46 @@ Le dashboard ne fait aucun calcul financier : il affiche uniquement le résultat
 ## 7. Architecture
 
 ```text
-src/data/        acquisition Yahoo Finance et normalisation
-src/analytics/   alignement, base 100, rendements, performances relatives
-src/app/         dashboard Dash
-tests/           tests pytest sur fixtures hors ligne
-scripts/         scripts de lancement
+src/data/           acquisition Yahoo Finance et normalisation ; fixtures hors ligne
+src/analytics/      alignement, base 100, rendements, performances relatives
+src/app/            dashboard Dash (lancé avec python -m src.app.dashboard)
+tests/              tests pytest hors ligne (unitaires et intégration)
 .github/workflows/  CI GitHub Actions (Ruff + pytest)
+requirements.txt    dépendances, versions figées depuis la v1.0.1
+pyproject.toml      configuration de pytest
+```
+
+## 8. Backlog réalisé
+
+Chaque ligne a suivi le même circuit : Issue, branche dédiée, Pull Request liée (`Closes #…`), relecture par un autre membre, merge après approbation et CI verte.
+
+| Issue | Objet | PR | Développement | Relecture |
+|---|---|---|---|---|
+| #1 | Initialisation du dépôt, README et cahier des charges | #2 | Quentin | Marine |
+| – | Visibilité du dépôt et accès instructeur (PROJECT_SCOPE) | #5 | Quentin | Marine |
+| #3 | Acquisition et normalisation Yahoo Finance | #4 | Marine | Quentin (corrections demandées, puis approbation) |
+| #7 | Analytics : alignement, base 100, rendements, performances relatives | #12 | Andrea | Marine |
+| #8 | Tests de l'analytics | #13 | Andrea | Quentin |
+| #10 | Intégration continue (Ruff + pytest) | #14 | Andrea | Marine |
+| #6 | Fixtures hors ligne déterministes | #15 | Marine | Andrea (corrections demandées, puis approbation) |
+| #9 | Dashboard Dash | #16 | Quentin | Andrea |
+| #11 | Documentation finale et release v1.0.0 | #17 | Marine | Quentin (corrections demandées, puis approbation) |
+| #18 | v1.0.1 : versions figées et tests d'intégration fixtures → analytics → dashboard | #19 | Quentin | Andrea |
+| #20 | Correction et complément du cahier des charges | #21 | Quentin | Marine |
+
+### Versions
+
+| Tag | Commit | Contenu |
+|---|---|---|
+| `v1.0.0` | `28a13ed` (merge de la PR #17) | première version complète : acquisition, analytics, dashboard, tests, CI, documentation |
+| `v1.0.1` | `8f7cc44` (merge de la PR #19) | versions des dépendances figées ; tests d'intégration reliant fixtures, analytics et dashboard |
+
+## 9. Vérification
+
+```bash
+python -m pip install -r requirements.txt
+python -m ruff check .
+python -m ruff format --check .
+python -m pytest -q
+python -m src.app.dashboard
+```
