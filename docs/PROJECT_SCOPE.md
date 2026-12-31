@@ -114,6 +114,7 @@ Chaque ligne a suivi le même circuit : Issue, branche dédiée, Pull Request li
 | #11 | Documentation finale et release v1.0.0 | #17 | Marine | Quentin (corrections demandées, puis approbation) |
 | #18 | v1.0.1 : versions figées et tests d'intégration fixtures → analytics → dashboard | #19 | Quentin | Andrea |
 | #20 | Correction et complément du cahier des charges | #21 | Quentin | Marine |
+| #22 | Mise à jour des actions CI (Node 24) | #23 | Andrea | Marine |
 
 ### Versions
 
